@@ -38,20 +38,21 @@ export default function App() {
     carregarContatos();
   }, [db]);
 
-  const adicionarContato = async () => {
-    if (!db) return;
-    if (nome.trim() === "" || telefone.trim() === "" || email.trim() === "") return;
+const adicionarContato = async () => {
+  if (!db) return;
+  if (nome.trim() === "" || telefone.trim() === "") return; // só nome e telefone são obrigatórios
 
-    await db.runAsync(
-      "INSERT INTO contatos(nome, telefone, email) VALUES (?,?,?);",
-      [nome, telefone, email]
-    );
+  await db.runAsync(
+    "INSERT INTO contatos(nome, telefone, email) VALUES (?,?,?);",
+    [nome, telefone, email || null] // se email estiver vazio, insere null
+  );
 
-    setNome("");
-    setTelefone("");
-    setEmail("");
-    carregarContatos();
-  }
+  setNome("");
+  setTelefone("");
+  setEmail("");
+  carregarContatos();
+};
+
 
   const carregarContatos = async () => {
     if (!db) return;
